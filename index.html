@@ -1,0 +1,1407 @@
+﻿<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>三年级上册数学 · 闯关游戏</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, 'Helvetica Neue', system-ui, sans-serif;
+}
+body {
+    background: linear-gradient(145deg, #e8f3fa 0%, #d4e6f1 100%);
+    min-height: 100vh;
+    padding: 16px;
+    display: block;
+    overflow-y: auto;
+}
+.game-container {
+    margin: 24px auto;
+    background: white;
+    max-width: 880px;
+    width: 100%;
+    border-radius: 48px;
+    box-shadow: 0 25px 40px -12px rgba(0, 35, 60, 0.35), 0 8px 0 0 #1d4b6e;
+    padding: 28px 30px 34px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+}
+.cover {
+    text-align: center;
+    padding: 70px 20px 80px;
+}
+.cover h1 {
+    font-size: 2.4rem;
+    color: #1a4b6d;
+    margin-bottom: 14px;
+    letter-spacing: 1px;
+}
+.cover .cover-sub {
+    color: #2e5b7a;
+    font-size: 1.15rem;
+    margin-bottom: 36px;
+    line-height: 1.7;
+}
+.cover .cover-tip {
+    color: #6a8ca8;
+    font-size: 0.95rem;
+    margin-top: 24px;
+}
+.cover .next-btn {
+    padding: 18px 64px;
+    font-size: 1.5rem;
+}
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 3px dashed #c0d9eb;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.score-box {
+    background: #1f4e6f;
+    color: white;
+    padding: 8px 24px;
+    border-radius: 60px;
+    font-weight: 700;
+    font-size: 1.6rem;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 0 #0d2c40;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    user-select: none;
+    cursor: default;
+}
+.score-box span {
+    font-size: 1rem;
+    font-weight: 400;
+    opacity: 0.9;
+    margin-right: 4px;
+}
+.progress-box,
+.time-box {
+    font-weight: 600;
+    background: #e1effa;
+    padding: 10px 26px;
+    border-radius: 60px;
+    color: #165473;
+    font-size: 1.2rem;
+    box-shadow: inset 0 1px 6px rgba(255, 255, 255, 0.9), 0 3px 0 #a9c7dc;
+    border: 1px solid #bdd9ee;
+}
+.time-box {
+    background: #fff3e0;
+    color: #8a4b0f;
+    border-color: #f0c38e;
+    box-shadow: inset 0 1px 6px rgba(255, 255, 255, 0.9), 0 3px 0 #d9a85f;
+}
+.time-box.warning {
+    background: #ffe1e1;
+    color: #a13d2c;
+    border-color: #e6a5a5;
+    box-shadow: inset 0 1px 6px rgba(255, 255, 255, 0.9), 0 3px 0 #c97b7b;
+}
+#questionArea,
+#gameOverArea {
+    height: 440px;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+.question-card {
+    background: #ffffff;
+    border-radius: 28px;
+    padding: 22px 26px;
+    margin: 18px 0 22px;
+    box-shadow: 0 6px 0 #c7ddec, 0 10px 20px -10px rgba(0, 0, 0, 0.1);
+    border: 1px solid #d6e8f5;
+}
+.question-text {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #0a3147;
+    line-height: 1.5;
+    margin-bottom: 8px;
+}
+.q-num-badge {
+    display: inline-block;
+    background: #2e7daf;
+    color: white;
+    border-radius: 40px;
+    padding: 2px 16px;
+    font-size: 1rem;
+    font-weight: 500;
+    margin-right: 12px;
+    letter-spacing: 0.3px;
+}
+.options-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin: 24px 0 8px;
+}
+.option-btn {
+    background: #f2f9ff;
+    border: 2px solid #b9d6ec;
+    border-radius: 18px;
+    padding: 14px 18px;
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: #14415e;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.12s ease;
+    box-shadow: 0 4px 0 #aac3d9;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    letter-spacing: 0.3px;
+}
+.option-btn:hover:not(:disabled) {
+    background: #e1f0fc;
+    border-color: #5c9ac7;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 0 #8bb4d0;
+}
+.option-btn:active:not(:disabled) {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #8bb4d0;
+}
+.option-btn.correct {
+    background: #d4edda;
+    border-color: #2e7d32;
+    color: #1e4a2e;
+    box-shadow: 0 4px 0 #1f5a2b;
+}
+.option-btn.wrong {
+    background: #ffe1e1;
+    border-color: #b33b3b;
+    color: #7a1f1f;
+    box-shadow: 0 4px 0 #8f2e2e;
+}
+.option-btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.85;
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #8bb4d0;
+}
+.option-prefix {
+    font-weight: 700;
+    background: #1f4e6f;
+    color: white;
+    width: 28px;
+    height: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    font-size: 1rem;
+    box-shadow: inset 0 -2px 0 #0d2c40;
+}
+.feedback {
+    margin: 12px 0 6px;
+    min-height: 42px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 16px;
+    border-radius: 40px;
+    background: #f2f9ff;
+    border-left: 8px solid #2e7daf;
+    color: #165473;
+}
+.feedback.correct-fb {
+    background: #e5f4e9;
+    border-left-color: #2e7d32;
+    color: #1e5e2e;
+}
+.feedback.wrong-fb {
+    background: #ffeded;
+    border-left-color: #b33b3b;
+    color: #8b2c2c;
+}
+.action-bar {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    margin-top: 14px;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+.right-action-group {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+.next-btn {
+    background: #1f4e6f;
+    border: none;
+    color: white;
+    font-size: 1.3rem;
+    font-weight: 600;
+    padding: 16px 44px;
+    border-radius: 60px;
+    cursor: pointer;
+    box-shadow: 0 8px 0 #0d2c40, 0 6px 12px rgba(0, 0, 0, 0.2);
+    transition: all 0.1s ease;
+    letter-spacing: 0.5px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid #3f7fa0;
+}
+.next-btn:hover:not(:disabled) {
+    background: #2a6185;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 0 #0d2c40, 0 10px 18px rgba(0, 0, 0, 0.2);
+}
+.next-btn:active:not(:disabled) {
+    transform: translateY(5px);
+    box-shadow: 0 3px 0 #0d2c40, 0 6px 10px rgba(0, 0, 0, 0.1);
+}
+.next-btn:disabled {
+    background: #b0c9db;
+    box-shadow: 0 4px 0 #7b9bb3;
+    cursor: not-allowed;
+    opacity: 0.75;
+    transform: translateY(4px);
+}
+.restart-btn {
+    background: #e6eff7;
+    border: 2px solid #8eb3cc;
+    color: #1f4e6f;
+    font-size: 1.1rem;
+    font-weight: 600;
+    padding: 12px 28px;
+    border-radius: 60px;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #a3bdd2;
+    transition: all 0.1s ease;
+    letter-spacing: 0.3px;
+}
+.restart-btn:hover {
+    background: #d6e7f5;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 0 #91b1c9;
+}
+.restart-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 #91b1c9;
+}
+.game-over {
+    text-align: center;
+    padding: 20px 10px;
+}
+.game-over h2 {
+    font-size: 2.2rem;
+    color: #1f4e6f;
+    margin-bottom: 16px;
+}
+.final-score {
+    font-size: 3.8rem;
+    font-weight: 800;
+    color: #0a3147;
+    background: #d9ecfb;
+    display: inline-block;
+    padding: 0 40px;
+    border-radius: 60px;
+    line-height: 1.4;
+    margin: 12px 0;
+    border: 2px solid #aac8e0;
+    box-shadow: inset 0 2px 12px white;
+}
+.wrong-review-container,
+.all-answers-container {
+    margin-top: 20px;
+    text-align: left;
+}
+.review-toggle-btn,
+.all-toggle-btn,
+.export-btn {
+    border-radius: 60px;
+    cursor: pointer;
+    transition: all 0.1s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+.review-toggle-btn {
+    background: #f0e6d2;
+    border: 2px solid #b89b6e;
+    color: #5a3e1b;
+    font-size: 1.15rem;
+    padding: 12px 30px;
+    box-shadow: 0 5px 0 #9c7e55;
+}
+.review-toggle-btn:hover {
+    background: #e8dac2;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 0 #9c7e55;
+}
+.review-toggle-btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 #9c7e55;
+}
+.all-toggle-btn {
+    background: #dcebf7;
+    border: 2px solid #6f9fc0;
+    color: #165473;
+    font-size: 1.15rem;
+    padding: 12px 30px;
+    box-shadow: 0 5px 0 #7d9db8;
+}
+.all-toggle-btn:hover {
+    background: #c9dff0;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 0 #7d9db8;
+}
+.all-toggle-btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 #7d9db8;
+}
+.export-btn {
+    background: #e5f4e9;
+    border: 2px solid #6fae7a;
+    color: #1e5e2e;
+    font-size: 1.15rem;
+    padding: 12px 30px;
+    box-shadow: 0 5px 0 #7fa987;
+    margin-top: 4px;
+}
+.export-btn:hover {
+    background: #d4edda;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 0 #7fa987;
+}
+.export-btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 #7fa987;
+}
+.wrong-list,
+.all-answers-list {
+    border-radius: 24px;
+    padding: 14px 16px;
+    max-height: 220px;
+    overflow-y: auto;
+    margin-top: 8px;
+}
+.wrong-list {
+    background: #fef9f0;
+    border: 1px solid #e3d3b8;
+}
+.all-answers-list {
+    background: #f4faff;
+    border: 1px solid #c5daec;
+}
+.wrong-list.hidden,
+.all-answers-list.hidden {
+    display: none;
+}
+.wrong-item,
+.all-item {
+    background: white;
+    border-radius: 18px;
+    padding: 12px 16px;
+    margin-bottom: 10px;
+    border: 1px solid #e6d9c4;
+    box-shadow: 0 3px 0 #ead9c2;
+}
+.wrong-item {
+    border-left: 8px solid #c0392b;
+}
+.all-item {
+    border-left: 8px solid #2e7daf;
+    border-color: #d9e7f3;
+    box-shadow: 0 3px 0 #d4e3f0;
+}
+.wrong-item:last-child,
+.all-item:last-child {
+    margin-bottom: 0;
+}
+.wrong-item .w-num,
+.all-item .a-num {
+    font-weight: 700;
+    margin-right: 8px;
+}
+.wrong-item .w-num {
+    color: #a13d2c;
+}
+.all-item .a-num {
+    color: #1a4b6d;
+}
+.wrong-item .w-question,
+.all-item .a-question {
+    font-weight: 600;
+    color: #1f3d54;
+    margin-bottom: 6px;
+}
+.wrong-item .w-answer-line {
+    font-size: 0.95rem;
+    color: #4a5a68;
+    margin: 4px 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+}
+.wrong-item .w-user {
+    color: #b33b3b;
+    font-weight: 600;
+}
+.wrong-item .w-correct {
+    color: #2e7d32;
+    font-weight: 600;
+}
+.all-item .a-options {
+    font-size: 0.92rem;
+    color: #4a5a68;
+    margin: 4px 0;
+    line-height: 1.5;
+}
+.all-item .a-correct-line {
+    font-size: 0.98rem;
+    color: #1e5e2e;
+    font-weight: 600;
+    margin: 6px 0 4px;
+}
+.all-item .a-explain {
+    font-size: 0.92rem;
+    color: #2c5d7a;
+    background: #eef7fd;
+    padding: 8px 12px;
+    border-radius: 12px;
+    margin-top: 6px;
+    line-height: 1.6;
+}
+.all-item .a-knowledge {
+    font-size: 0.9rem;
+    color: #6a4f2a;
+    background: #f8f1e5;
+    padding: 7px 12px;
+    border-radius: 12px;
+    margin-top: 6px;
+    line-height: 1.5;
+}
+.wrong-empty {
+    text-align: center;
+    color: #3e6d4a;
+    font-size: 1.2rem;
+    font-weight: 500;
+    padding: 20px;
+    background: #e5f4e9;
+    border-radius: 20px;
+}
+.cheat-panel {
+    margin-top: 18px;
+    background: #f7f3e9;
+    border: 1px solid #d8c8aa;
+    border-radius: 24px;
+    padding: 16px 18px;
+    text-align: left;
+}
+.cheat-panel.hidden {
+    display: none;
+}
+.cheat-panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #5a3e1b;
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+}
+.cheat-close-btn {
+    background: #e6eff7;
+    border: 2px solid #8eb3cc;
+    color: #1f4e6f;
+    font-size: 1rem;
+    font-weight: 700;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #a3bdd2;
+}
+.cheat-close-btn:hover {
+    background: #d6e7f5;
+}
+.cheat-password-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+}
+.cheat-password-row.hidden {
+    display: none;
+}
+.cheat-password-row input {
+    flex: 1;
+    min-width: 180px;
+    padding: 10px 14px;
+    border: 2px solid #b9d6ec;
+    border-radius: 14px;
+    font-size: 1rem;
+    outline: none;
+}
+.cheat-password-row input:focus {
+    border-color: #2e7daf;
+    box-shadow: 0 0 0 3px rgba(46, 125, 175, 0.15);
+}
+.cheat-submit-btn {
+    background: #1f4e6f;
+    border: none;
+    color: white;
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 10px 18px;
+    border-radius: 60px;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #0d2c40;
+}
+.cheat-submit-btn:hover {
+    background: #2a6185;
+}
+.cheat-submit-btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 #0d2c40;
+}
+.cheat-error {
+    color: #b33b3b;
+    font-weight: 600;
+    min-height: 24px;
+    margin-bottom: 4px;
+    font-size: 0.95rem;
+}
+.cheat-action-row {
+    margin: 8px 0 10px;
+}
+.cheat-action-row.hidden {
+    display: none;
+}
+.instant-pass-btn {
+    background: #2e7d32;
+    border: 2px solid #1e5e2e;
+    color: white;
+    font-size: 1.05rem;
+    font-weight: 700;
+    padding: 12px 26px;
+    border-radius: 60px;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #1b4d1f;
+    transition: all 0.1s ease;
+    letter-spacing: 0.3px;
+}
+.instant-pass-btn:hover {
+    background: #1f6a24;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 0 #1b4d1f;
+}
+.instant-pass-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 #1b4d1f;
+}
+.cheat-answers {
+    overflow-y: auto;
+    max-height: 260px;
+    border-radius: 18px;
+    background: #f4faff;
+    padding: 12px;
+    border: 1px solid #c5daec;
+    margin-top: 6px;
+}
+.cheat-answers.hidden {
+    display: none;
+}
+.unlocked-tip {
+    background: #e5f4e9;
+    color: #1e5e2e;
+    padding: 8px 12px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 10px;
+    border-left: 5px solid #2e7d32;
+}
+.hidden {
+    display: none;
+}
+#questionArea::-webkit-scrollbar,
+#gameOverArea::-webkit-scrollbar,
+.wrong-list::-webkit-scrollbar,
+.all-answers-list::-webkit-scrollbar,
+.cheat-answers::-webkit-scrollbar {
+    width: 6px;
+}
+#questionArea::-webkit-scrollbar-thumb,
+#gameOverArea::-webkit-scrollbar-thumb,
+.wrong-list::-webkit-scrollbar-thumb,
+.all-answers-list::-webkit-scrollbar-thumb,
+.cheat-answers::-webkit-scrollbar-thumb {
+    background: #c0d9eb;
+    border-radius: 3px;
+}
+#questionArea::-webkit-scrollbar-track,
+#gameOverArea::-webkit-scrollbar-track,
+.wrong-list::-webkit-scrollbar-track,
+.all-answers-list::-webkit-scrollbar-track,
+.cheat-answers::-webkit-scrollbar-track {
+    background: transparent;
+}
+@media (max-width: 600px) {
+    .game-container {
+        padding: 18px 18px 24px;
+    }
+    .options-grid {
+        grid-template-columns: 1fr;
+    }
+    .question-text {
+        font-size: 1.25rem;
+    }
+    .score-box {
+        font-size: 1.2rem;
+        padding: 6px 18px;
+    }
+    .progress-box,
+    .time-box {
+        font-size: 1rem;
+        padding: 8px 16px;
+    }
+    .next-btn {
+        padding: 12px 28px;
+        font-size: 1.1rem;
+    }
+    .final-score {
+        font-size: 2.8rem;
+        padding: 0 24px;
+    }
+    .cover h1 {
+        font-size: 1.8rem;
+    }
+    .cover .next-btn {
+        padding: 14px 40px;
+        font-size: 1.3rem;
+    }
+    #questionArea,
+    #gameOverArea {
+        height: 380px;
+    }
+}
+</style>
+</head>
+<body>
+<noscript>
+    <div style="padding:20px;background:#fff;color:#000;font-size:18px;">
+        请启用 JavaScript 后重新打开本页面。
+    </div>
+</noscript>
+
+<div class="game-container" id="gameContainer">
+    <div id="cover" class="cover">
+        <h1>三年级上册数学 · 闯关游戏</h1>
+        <div class="cover-sub">
+            共50题 · 每题2分 · 满分100分<br>
+            限时90分钟 · 答错一题扣2分 · 超时未答题每题扣2分
+        </div>
+        <button class="next-btn" id="startBtn">开始答题</button>
+        <div class="cover-tip">提示：答完全部题目后可回顾错题、查看全部答案与详细解析，并导出答题战绩</div>
+    </div>
+
+    <div id="gameContent" class="hidden">
+        <div class="top-bar">
+            <div class="score-box" id="scoreBox"><span>得分</span><span id="scoreDisplay">100</span></div>
+            <div class="progress-box" id="progressDisplay">1 / 50</div>
+            <div class="time-box" id="timeDisplay">剩余 90:00</div>
+        </div>
+
+        <div id="questionArea">
+            <div class="question-card">
+                <div class="question-text">
+                    <span class="q-num-badge" id="qNumBadge">1</span>
+                    <span id="questionText"></span>
+                </div>
+                <div class="options-grid" id="optionsGrid"></div>
+                <div class="feedback" id="feedbackMessage">请选择一个答案</div>
+            </div>
+
+            <div id="cheatPanel" class="cheat-panel hidden">
+                <div class="cheat-panel-header">
+                    <strong>🔒 作弊模式 · 全部答案与详细解析</strong>
+                    <button class="cheat-close-btn" id="cheatCloseBtn">✕</button>
+                </div>
+                <div class="cheat-password-row" id="cheatPasswordRow">
+                    <input type="password" id="cheatPasswordInput" placeholder="请输入密码">
+                    <button class="cheat-submit-btn" id="cheatSubmitBtn">查看全部答案与详细解析</button>
+                </div>
+                <div class="cheat-action-row hidden" id="cheatActionRow">
+                    <button class="instant-pass-btn" id="instantPassBtn">⚡ 一键通关（100分）</button>
+                </div>
+                <div class="cheat-error" id="cheatError"></div>
+                <div class="cheat-answers hidden" id="cheatAnswersContainer"></div>
+            </div>
+        </div>
+
+        <div id="gameOverArea" class="hidden game-over">
+            <h2 id="gameOverTitle">🎉 闯关结束</h2>
+            <div>你的最终得分</div>
+            <div class="final-score" id="finalScoreDisplay">100</div>
+            <div style="margin: 16px 0 12px;">共50题，每题2分，满分100分</div>
+
+            <div class="wrong-review-container">
+                <button class="review-toggle-btn" id="reviewToggleBtn">📋 回顾错题</button>
+                <div class="wrong-list hidden" id="wrongListContainer"></div>
+            </div>
+
+            <div class="all-answers-container">
+                <button class="all-toggle-btn" id="allToggleBtn">📖 全部题目答案与详细解析</button>
+                <div class="all-answers-list hidden" id="allAnswersContainer"></div>
+            </div>
+
+            <div style="margin-top: 8px;">
+                <button class="export-btn" id="exportTxtBtn">📥 导出答题战绩 TXT</button>
+            </div>
+        </div>
+
+        <div class="action-bar" id="sharedActionBar">
+            <button class="restart-btn" id="restartBtn">⟲ 重新开始</button>
+            <div class="right-action-group">
+                <button class="next-btn" id="nextBtn" disabled>下一题 →</button>
+                <button class="restart-btn hidden" id="restartFromEndBtn" style="font-size:1.3rem;padding:16px 44px;">再来一局</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+(function() {
+    const questions = [
+        { q: "秒针从数字12走到数字3，经过的时间是( )。", options: ["A.3秒", "B.3分", "C.15秒", "D.15分"], answer: "C", explain: "钟面上秒针走1大格是5秒。从数字12走到数字3，一共经过3大格，所以时间是5×3=15秒。注意不要误以为走了3小格而选3秒。" },
+        { q: "1分=( )秒。", options: ["A.10", "B.60", "C.100", "D.600"], answer: "B", explain: "时间单位换算中，1分=60秒，这是必须记住的基本进率。1时=60分，1分=60秒。" },
+        { q: "小明7:40从家出发，走了20分钟到学校，到学校的时间是( )。", options: ["A.7:20", "B.7:60", "C.8:20", "D.8:00"], answer: "D", explain: "从7:40开始，经过20分钟。40分+20分=60分，正好满1小时，所以是8:00。也可以想：7:40过20分钟到8:00。" },
+        { q: "每节课40分钟，课间休息10分钟。8:00上第一节课，第二节课( )开始。", options: ["A.8:40", "B.8:50", "C.8:45", "D.9:00"], answer: "B", explain: "第一节课8:00开始，上40分钟到8:40结束；课间休息10分钟，8:40过10分钟是8:50，所以第二节课8:50开始。" },
+        { q: "下面时间最长的是( )。", options: ["A.1时", "B.1分", "C.100分", "D.90秒"], answer: "C", explain: "先统一单位比较：1时=60分，1分=1分，90秒=1分30秒，100分=100分。100分最大，所以时间最长的是100分。" },
+        { q: "跑50米大约要用( )。", options: ["A.10秒", "B.10分", "C.10时", "D.1时"], answer: "A", explain: "小学生跑50米通常用十几秒，10秒最接近实际。10分、10时、1时都太长了，不符合跑步用时。" },
+        { q: "时针从数字2走到数字5，经过的时间是( )。", options: ["A.3分", "B.15分", "C.15时", "D.3时"], answer: "D", explain: "钟面上时针走1大格是1小时。从数字2走到数字5，一共走了3大格，所以经过3小时。注意区分时针和分针。" },
+        { q: "爸爸每天工作8( )。", options: ["A.分", "B.秒", "C.时", "D.天"], answer: "C", explain: "每天工作时间通常用“小时”作单位，爸爸每天工作8小时比较合理。8分、8秒太短，8天太长。" },
+        { q: "从9:15到9:45，经过了( )。", options: ["A.30分", "B.20分", "C.45分", "D.1时"], answer: "A", explain: "经过时间=结束时刻-开始时刻。9:45-9:15=30分钟，所以经过了30分。" },
+        { q: "小红晚上睡觉大约睡9( )。", options: ["A.秒", "B.时", "C.分", "D.天"], answer: "B", explain: "睡眠时间通常用“小时”作单位，小红晚上睡9小时比较合理。9秒、9分太短，9天太长。" },
+        { q: "356+287=( )。", options: ["A.643", "B.533", "C.543", "D.633"], answer: "A", explain: "列竖式计算：个位6+7=13，写3进1；十位5+8+1=14，写4进1；百位3+2+1=6，所以结果是643。" },
+        { q: "800-356=( )。", options: ["A.454", "B.544", "C.456", "D.444"], answer: "D", explain: "列竖式计算：800-356。个位0减6不够，向十位借，十位是0再向百位借；计算得444。也可以用356+444=800来验算。" },
+        { q: "下面算式中，得数最大的是( )。", options: ["A.700-98", "B.299+402", "C.800-102", "D.500+101"], answer: "B", explain: "分别计算：A=602，B=701，C=698，D=601。比较得701最大，所以选B。" },
+        { q: "398+405的结果大约是( )。", options: ["A.700", "B.900", "C.800", "D.1000"], answer: "C", explain: "估算时把398看作400，把405看作400，400+400=800，所以结果大约是800。" },
+        { q: "一个数减去189得356，这个数是( )。", options: ["A.167", "B.545", "C.445", "D.535"], answer: "B", explain: "已知一个数减去189等于356，求这个数用加法：356+189=545。也可以用545-189=356来验算。" },
+        { q: "405-178=( )。", options: ["A.227", "B.237", "C.327", "D.233"], answer: "A", explain: "列竖式计算：405-178。个位5减8不够，向十位借；十位是0再向百位借；计算结果是227。" },
+        { q: "下面计算正确的是( )。", options: ["A.700-258=452", "B.508-209=309", "C.245+355=590", "D.356+244=600"], answer: "D", explain: "逐项检查：A应为442，错误；B应为299，错误；C应为600，不是590，错误；D中356+244=600，正确。" },
+        { q: "商店有故事书286本，科技书比故事书多125本，科技书有( )本。", options: ["A.161", "B.401", "C.411", "D.421"], answer: "C", explain: "科技书比故事书多125本，求科技书数量用加法：286+125=411本。" },
+        { q: "果园有苹果350筐，梨比苹果少76筐，梨有( )筐。", options: ["A.426", "B.284", "C.270", "D.274"], answer: "D", explain: "梨比苹果少76筐，求梨的数量用减法：350-76=274筐。" },
+        { q: "验算476-189=287，可以用( )。", options: ["A.287+189", "B.476+189", "C.287-189", "D.476+287"], answer: "A", explain: "减法验算方法：差+减数=被减数。这里差是287，减数是189，所以用287+189验算，结果应等于476。" },
+        { q: "三年级有男生218人、女生196人，三年级一共有( )人。", options: ["A.404", "B.414", "C.424", "D.314"], answer: "B", explain: "求总人数用加法：218+196。个位8+6=14，十位1+9+1=11，百位2+1+1=4，结果是414人。" },
+        { q: "车上原有乘客345人，下去128人，又上来96人，现在有( )人。", options: ["A.323", "B.269", "C.313", "D.351"], answer: "C", explain: "先算下去后：345-128=217人；再算上来后：217+96=313人。也可以列综合式345-128+96=313。" },
+        { q: "下面算式中，得数比500小的是( )。", options: ["A.298+205", "B.700-198", "C.401+99", "D.700-299"], answer: "D", explain: "分别计算：A=503，B=502，C=500，D=401。比500小的只有401，所以选D。" },
+        { q: "一本书有420页，小华已经看了135页，还剩( )页没看。", options: ["A.285", "B.245", "C.605", "D.225"], answer: "A", explain: "求还剩多少页用减法：420-135=285页。" },
+        { q: "1千米=( )米。", options: ["A.10", "B.100", "C.1000", "D.10000"], answer: "C", explain: "长度单位换算：1千米=1000米。这是基本进率，要牢记。" },
+        { q: "一枚硬币的厚度大约是2( )。", options: ["A.毫米", "B.厘米", "C.分米", "D.米"], answer: "A", explain: "硬币很薄，厚度大约是2毫米。2厘米、2分米、2米都太厚了。" },
+        { q: "一辆卡车能装货物4( )。", options: ["A.千克", "B.克", "C.米", "D.吨"], answer: "D", explain: "卡车载重量较大，通常用“吨”作单位，4吨比较合理。千克、克太小，米是长度单位。" },
+        { q: "5吨=( )千克。", options: ["A.50", "B.5000", "C.500", "D.50000"], answer: "B", explain: "质量单位换算：1吨=1000千克，所以5吨=5×1000=5000千克。" },
+        { q: "下面长度最短的是( )。", options: ["A.8分米", "B.79厘米", "C.800毫米", "D.1米"], answer: "B", explain: "统一成厘米比较：8分米=80厘米，79厘米=79厘米，800毫米=80厘米，1米=100厘米。79厘米最短。" },
+        { q: "3千米-1千米500米=( )。", options: ["A.1千米500米", "B.2千米500米", "C.1千米", "D.2千米"], answer: "A", explain: "3千米=3000米，1千米500米=1500米，3000-1500=1500米，也就是1千米500米。" },
+        { q: "1吨-400千克=( )千克。", options: ["A.400", "B.960", "C.600", "D.1400"], answer: "C", explain: "1吨=1000千克，1000-400=600千克。" },
+        { q: "一张课桌高约70( )。", options: ["A.毫米", "B.厘米", "C.分米", "D.米"], answer: "B", explain: "课桌高度大约是70厘米，符合生活实际。70毫米太矮，70分米、70米太高。" },
+        { q: "小明身高135厘米，也就是( )。", options: ["A.1米35厘米", "B.13米5厘米", "C.1米3厘米", "D.135分米"], answer: "A", explain: "1米=100厘米，135厘米=100厘米+35厘米=1米35厘米。" },
+        { q: "一支铅笔长约18( )。", options: ["A.米", "B.分米", "C.毫米", "D.厘米"], answer: "D", explain: "铅笔长度大约是18厘米，符合生活实际。18米、18分米太长，18毫米太短。" },
+        { q: "一头大象重3( )。", options: ["A.克", "B.千克", "C.吨", "D.米"], answer: "C", explain: "大象体重很大，通常用“吨”作单位，3吨比较合理。克、千克太小，米是长度单位。" },
+        { q: "下面说法正确的是( )。", options: ["A.1千克棉花比1千克铁轻", "B.5吨=5000千克", "C.1千米比1000米长", "D.10毫米=10厘米"], answer: "B", explain: "A：1千克棉花和1千克铁一样重，错；B：5吨=5000千克，对；C：1千米=1000米，一样长，错；D：10毫米=1厘米，不是10厘米，错。" },
+        { q: "6是3的( )倍。", options: ["A.2", "B.3", "C.18", "D.9"], answer: "A", explain: "求6是3的几倍，用除法：6÷3=2，所以6是3的2倍。" },
+        { q: "8的4倍是( )。", options: ["A.2", "B.12", "C.32", "D.24"], answer: "C", explain: "求一个数的几倍是多少，用乘法：8×4=32。" },
+        { q: "红花有5朵，黄花是红花的3倍，黄花有( )朵。", options: ["A.8", "B.15", "C.2", "D.5"], answer: "B", explain: "黄花是红花的3倍，就是求5的3倍是多少：5×3=15朵。" },
+        { q: "男生有24人，女生有6人，男生人数是女生的( )倍。", options: ["A.5", "B.18", "C.3", "D.4"], answer: "D", explain: "求男生人数是女生的几倍，用除法：24÷6=4，所以是4倍。" },
+        { q: "一个数是7，另一个数是它的6倍，另一个数是( )。", options: ["A.13", "B.42", "C.1", "D.7"], answer: "B", explain: "求7的6倍是多少，用乘法：7×6=42。" },
+        { q: "小丽有4颗糖，小明的糖是小丽的2倍，两人共有( )颗糖。", options: ["A.12", "B.8", "C.6", "D.10"], answer: "A", explain: "小明有4×2=8颗糖，两人共有4+8=12颗糖。" },
+        { q: "12是3的几倍？正确列式是( )。", options: ["A.12-3", "B.12+3", "C.12÷3", "D.12×3"], answer: "C", explain: "求一个数是另一个数的几倍，用除法计算，所以列式为12÷3。" },
+        { q: "停车场有9辆大车，小车是大车的3倍，小车比大车多( )辆。", options: ["A.27", "B.12", "C.36", "D.18"], answer: "D", explain: "小车有9×3=27辆，小车比大车多27-9=18辆。" },
+        { q: "小明7:35出发，走15分钟到学校，到学校是( )。", options: ["A.7:50", "B.8:00", "C.7:20", "D.7:45"], answer: "A", explain: "7:35过15分钟，35分+15分=50分，所以到学校是7:50。" },
+        { q: "一个长方形长8厘米、宽5厘米，它的周长是( )厘米。", options: ["A.13", "B.26", "C.40", "D.18"], answer: "B", explain: "长方形周长=（长+宽）×2，所以周长=(8+5)×2=13×2=26厘米。" },
+        { q: "妈妈买了3袋大米，每袋25千克，一共重( )千克。", options: ["A.28", "B.50", "C.75", "D.100"], answer: "C", explain: "每袋25千克，3袋就是25×3=75千克。" },
+        { q: "一条路长1千米，已经修了480米，还剩( )米。", options: ["A.520", "B.480", "C.620", "D.1180"], answer: "A", explain: "1千米=1000米，已经修了480米，还剩1000-480=520米。" },
+        { q: "下面各数中，最接近500的是( )。", options: ["A.512", "B.489", "C.520", "D.498"], answer: "D", explain: "分别算与500的差：512差12，489差11，520差20，498差2。差最小的是498，所以最接近500的是498。" },
+        { q: "从上午8:30到上午11:00，经过了( )。", options: ["A.2小时30分", "B.3小时30分", "C.2小时", "D.3小时"], answer: "A", explain: "经过时间=结束时刻-开始时刻。11:00-8:30=2小时30分。" }
+    ];
+
+    const TOTAL_TIME = 90 * 60;
+
+    let currentIndex = 0;
+    let score = 100;
+    let answered = false;
+    let wrongQuestions = [];
+    let timerId = null;
+    let timeLeft = TOTAL_TIME;
+    let gameEnded = false;
+
+    // 导出战绩所需
+    let answeredCount = 0;
+    let usedCheat = false;
+    let gameStartTime = null;
+    let gameEndTime = null;
+
+    let scoreDisplay, progressDisplay, timeDisplay, qNumBadge, questionText, optionsGrid,
+        feedbackMessage, nextBtn, restartBtn, questionArea, gameOverArea,
+        finalScoreDisplay, restartFromEndBtn, reviewToggleBtn, wrongListContainer,
+        allToggleBtn, allAnswersContainer,
+        scoreBox, cheatPanel, cheatCloseBtn, cheatPasswordRow,
+        cheatPasswordInput, cheatSubmitBtn, cheatError, cheatAnswersContainer,
+        cheatActionRow, instantPassBtn, gameOverTitle, exportTxtBtn;
+
+    function bindElements() {
+        scoreDisplay = document.getElementById('scoreDisplay');
+        progressDisplay = document.getElementById('progressDisplay');
+        timeDisplay = document.getElementById('timeDisplay');
+        qNumBadge = document.getElementById('qNumBadge');
+        questionText = document.getElementById('questionText');
+        optionsGrid = document.getElementById('optionsGrid');
+        feedbackMessage = document.getElementById('feedbackMessage');
+        nextBtn = document.getElementById('nextBtn');
+        restartBtn = document.getElementById('restartBtn');
+        questionArea = document.getElementById('questionArea');
+        gameOverArea = document.getElementById('gameOverArea');
+        finalScoreDisplay = document.getElementById('finalScoreDisplay');
+        restartFromEndBtn = document.getElementById('restartFromEndBtn');
+        reviewToggleBtn = document.getElementById('reviewToggleBtn');
+        wrongListContainer = document.getElementById('wrongListContainer');
+        allToggleBtn = document.getElementById('allToggleBtn');
+        allAnswersContainer = document.getElementById('allAnswersContainer');
+
+        scoreBox = document.getElementById('scoreBox');
+        cheatPanel = document.getElementById('cheatPanel');
+        cheatCloseBtn = document.getElementById('cheatCloseBtn');
+        cheatPasswordRow = document.getElementById('cheatPasswordRow');
+        cheatPasswordInput = document.getElementById('cheatPasswordInput');
+        cheatSubmitBtn = document.getElementById('cheatSubmitBtn');
+        cheatError = document.getElementById('cheatError');
+        cheatAnswersContainer = document.getElementById('cheatAnswersContainer');
+        cheatActionRow = document.getElementById('cheatActionRow');
+        instantPassBtn = document.getElementById('instantPassBtn');
+        gameOverTitle = document.getElementById('gameOverTitle');
+        exportTxtBtn = document.getElementById('exportTxtBtn');
+    }
+
+    function getKnowledge(num) {
+        if (num <= 10) {
+            return '时间单位：时、分、秒；1时=60分，1分=60秒；钟面认识与经过时间计算。';
+        }
+        if (num <= 24) {
+            return '万以内的加法和减法：笔算、估算、验算及解决实际问题。';
+        }
+        if (num <= 36) {
+            return '测量：千米、米、分米、厘米、毫米；吨、千克、克；单位换算与单位选择。';
+        }
+        if (num <= 44) {
+            return '倍的认识：求一个数是另一个数的几倍用除法；求一个数的几倍是多少用乘法。';
+        }
+        if (num <= 49) {
+            return '综合应用：时间计算、长方形周长、乘法实际问题、长度计算、近似数。';
+        }
+        return '时间计算：经过时间=结束时刻-开始时刻。';
+    }
+
+    function formatTime(sec) {
+        const m = Math.floor(sec / 60);
+        const s = sec % 60;
+        return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+    }
+
+    function updateTimeDisplay() {
+        if (!timeDisplay) return;
+        timeDisplay.textContent = '剩余 ' + formatTime(timeLeft);
+        if (timeLeft <= 300) {
+            timeDisplay.classList.add('warning');
+        } else {
+            timeDisplay.classList.remove('warning');
+        }
+    }
+
+    function stopTimer() {
+        if (timerId) {
+            clearInterval(timerId);
+            timerId = null;
+        }
+    }
+
+    function startTimer() {
+        stopTimer();
+        timeLeft = TOTAL_TIME;
+        gameStartTime = Date.now();
+        gameEndTime = null;
+        updateTimeDisplay();
+        timerId = setInterval(function() {
+            if (gameEnded) return;
+            timeLeft--;
+            if (timeLeft <= 0) {
+                timeLeft = 0;
+                updateTimeDisplay();
+                timeoutGame();
+            } else {
+                updateTimeDisplay();
+            }
+        }, 1000);
+    }
+
+    function getElapsedSeconds() {
+        if (!gameStartTime) return 0;
+        const end = gameEndTime || Date.now();
+        return Math.max(0, Math.floor((end - gameStartTime) / 1000));
+    }
+
+    function timeoutGame() {
+        if (gameEnded) return;
+
+        const unansweredCount = Math.max(0, questions.length - answeredCount);
+        const deduction = unansweredCount * 2;
+
+        score = Math.max(0, score - deduction);
+        scoreDisplay.textContent = score;
+        progressDisplay.textContent = questions.length + ' / ' + questions.length;
+
+        gameEnded = true;
+        stopTimer();
+        gameEndTime = Date.now();
+
+        if (gameOverTitle) {
+            gameOverTitle.textContent = '⏰ 时间到';
+        }
+        showGameOver();
+        finalScoreDisplay.textContent = score;
+    }
+
+    function renderQuestion() {
+        const q = questions[currentIndex];
+        qNumBadge.textContent = currentIndex + 1;
+        progressDisplay.textContent = (currentIndex + 1) + ' / ' + questions.length;
+        questionText.textContent = q.q;
+        optionsGrid.innerHTML = '';
+
+        const letters = ['A', 'B', 'C', 'D'];
+        q.options.forEach(function(opt, idx) {
+            const btn = document.createElement('button');
+            btn.className = 'option-btn';
+            btn.setAttribute('data-opt', letters[idx]);
+            btn.innerHTML = '<span class="option-prefix">' + letters[idx] + '</span> ' + opt;
+            btn.addEventListener('click', function() {
+                handleOptionClick(letters[idx], btn);
+            });
+            optionsGrid.appendChild(btn);
+        });
+
+        answered = false;
+        document.querySelectorAll('.option-btn').forEach(function(btn) {
+            btn.disabled = false;
+            btn.classList.remove('correct', 'wrong');
+        });
+
+        feedbackMessage.textContent = '请选择一个答案';
+        feedbackMessage.className = 'feedback';
+        nextBtn.disabled = true;
+
+        if (questionArea) questionArea.scrollTop = 0;
+    }
+
+    function handleOptionClick(selectedLetter, btnElement) {
+        if (answered || gameEnded) return;
+
+        const currentQ = questions[currentIndex];
+        const isCorrect = (selectedLetter === currentQ.answer);
+
+        document.querySelectorAll('.option-btn').forEach(function(btn) {
+            btn.disabled = true;
+        });
+
+        document.querySelectorAll('.option-btn').forEach(function(btn) {
+            if (btn.getAttribute('data-opt') === currentQ.answer) {
+                btn.classList.add('correct');
+            }
+        });
+
+        if (isCorrect) {
+            btnElement.classList.add('correct');
+            feedbackMessage.textContent = '✅ 回答正确！';
+            feedbackMessage.className = 'feedback correct-fb';
+        } else {
+            btnElement.classList.add('wrong');
+            const deduction = 2;
+            score = Math.max(0, score - deduction);
+            scoreDisplay.textContent = score;
+            feedbackMessage.textContent = '❌ 回答错误，扣 ' + deduction + ' 分';
+            feedbackMessage.className = 'feedback wrong-fb';
+
+            wrongQuestions.push({
+                num: currentIndex + 1,
+                question: currentQ.q,
+                options: currentQ.options,
+                userAnswer: selectedLetter,
+                correctAnswer: currentQ.answer
+            });
+        }
+
+        answered = true;
+        answeredCount++;
+        nextBtn.disabled = false;
+    }
+
+    function goToNextQuestion() {
+        if (!answered || gameEnded) return;
+        if (currentIndex < questions.length - 1) {
+            currentIndex++;
+            renderQuestion();
+        } else {
+            gameEnded = true;
+            stopTimer();
+            gameEndTime = Date.now();
+            progressDisplay.textContent = questions.length + ' / ' + questions.length;
+            if (gameOverTitle) {
+                gameOverTitle.textContent = '🎉 闯关结束';
+            }
+            showGameOver();
+        }
+    }
+
+    function showGameOver() {
+        questionArea.classList.add('hidden');
+        gameOverArea.classList.remove('hidden');
+        finalScoreDisplay.textContent = score;
+        scoreDisplay.textContent = score;
+
+        wrongListContainer.classList.add('hidden');
+        wrongListContainer.innerHTML = '';
+        reviewToggleBtn.textContent = '📋 回顾错题';
+
+        allAnswersContainer.classList.add('hidden');
+        allAnswersContainer.innerHTML = '';
+        allToggleBtn.textContent = '📖 全部题目答案与详细解析';
+
+        restartBtn.classList.add('hidden');
+        nextBtn.classList.add('hidden');
+        restartFromEndBtn.classList.remove('hidden');
+
+        if (gameOverArea) gameOverArea.scrollTop = 0;
+    }
+
+    function buildAllAnswersHTML(withTip) {
+        let html = '';
+        if (withTip) {
+            html += '<div class="unlocked-tip">✅ 已解锁全部50题答案与详细解析。关闭面板后可继续答题，不影响得分。</div>';
+        }
+        questions.forEach(function(q, idx) {
+            const num = idx + 1;
+            const correctLetter = q.answer;
+            const correctIdx = correctLetter.charCodeAt(0) - 65;
+            const correctText = q.options[correctIdx] || correctLetter;
+
+            html += '<div class="all-item">' +
+                '<div class="a-question"><span class="a-num">第' + num + '题</span> ' + q.q + '</div>' +
+                '<div class="a-options">' + q.options.join('　') + '</div>' +
+                '<div class="a-correct-line">✅ 正确答案：' + correctText + '</div>' +
+                '<div class="a-explain">💡 详细解析：' + q.explain + '</div>' +
+                '<div class="a-knowledge">📌 知识点：' + getKnowledge(num) + '</div>' +
+                '</div>';
+        });
+        return html;
+    }
+
+    function renderWrongList() {
+        if (wrongQuestions.length === 0) {
+            wrongListContainer.innerHTML = '<div class="wrong-empty">🎉 太棒了！没有错题，全对！</div>';
+            return;
+        }
+
+        let html = '';
+        wrongQuestions.forEach(function(item) {
+            const userLetter = item.userAnswer;
+            const userIdx = userLetter.charCodeAt(0) - 65;
+            const userText = item.options[userIdx] || userLetter;
+
+            const correctLetter = item.correctAnswer;
+            const correctIdx = correctLetter.charCodeAt(0) - 65;
+            const correctText = item.options[correctIdx] || correctLetter;
+
+            html += '<div class="wrong-item">' +
+                '<div class="w-question"><span class="w-num">第' + item.num + '题</span> ' + item.question + '</div>' +
+                '<div class="w-answer-line">' +
+                '<span class="w-user">你的答案：' + userText + '</span>' +
+                '<span class="w-correct">正确答案：' + correctText + '</span>' +
+                '</div></div>';
+        });
+        wrongListContainer.innerHTML = html;
+    }
+
+    function renderAllAnswers() {
+        allAnswersContainer.innerHTML = buildAllAnswersHTML(false);
+    }
+
+    /* ---------- 导出 TXT 战绩 ---------- */
+    function exportResultTxt() {
+        const total = questions.length;
+        const wrongCount = wrongQuestions.length;
+        const unanswered = Math.max(0, total - answeredCount);
+        const correctCount = Math.max(0, answeredCount - wrongCount);
+        const elapsed = getElapsedSeconds();
+        const min = Math.floor(elapsed / 60);
+        const sec = elapsed % 60;
+
+        const lines = [];
+        lines.push('三年级上册数学 · 闯关战绩');
+        lines.push('==============================');
+        lines.push('最终得分：' + score + ' 分');
+        lines.push('答题用时：' + min + ' 分 ' + sec + ' 秒');
+        lines.push('总题数：' + total + ' 题');
+        lines.push('已答题数：' + answeredCount + ' 题');
+        lines.push('答对：' + correctCount + ' 题');
+        lines.push('答错：' + wrongCount + ' 题');
+        lines.push('未答：' + unanswered + ' 题（超时/未作答每题扣2分）');
+        lines.push('作弊状态：' + (usedCheat ? '使用了作弊模式' : '未使用作弊模式'));
+        lines.push('------------------------------');
+        lines.push('错题明细：');
+
+        if (wrongQuestions.length === 0) {
+            lines.push('无错题。');
+        } else {
+            wrongQuestions.forEach(function(item) {
+                const userIdx = item.userAnswer.charCodeAt(0) - 65;
+                const userText = item.options[userIdx] || item.userAnswer;
+                const correctIdx = item.correctAnswer.charCodeAt(0) - 65;
+                const correctText = item.options[correctIdx] || item.correctAnswer;
+
+                lines.push('第' + item.num + '题：' + item.question);
+                lines.push('  你的答案：' + userText);
+                lines.push('  正确答案：' + correctText);
+                lines.push('');
+            });
+        }
+
+        if (usedCheat) {
+            lines.push('⚠️ 本成绩使用了作弊模式（密码解锁/一键通关），并非真实成绩。');
+        }
+
+        const content = lines.join('\r\n');
+        const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = '三年级上册数学答题战绩.txt';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function() {
+            URL.revokeObjectURL(url);
+        }, 1000);
+    }
+
+    function resetGame() {
+        stopTimer();
+        gameEnded = false;
+        currentIndex = 0;
+        score = 100;
+        answered = false;
+        wrongQuestions = [];
+        timeLeft = TOTAL_TIME;
+
+        answeredCount = 0;
+        usedCheat = false;
+        gameStartTime = null;
+        gameEndTime = null;
+
+        scoreDisplay.textContent = score;
+        progressDisplay.textContent = '1 / ' + questions.length;
+        updateTimeDisplay();
+
+        if (gameOverTitle) {
+            gameOverTitle.textContent = '🎉 闯关结束';
+        }
+
+        questionArea.classList.remove('hidden');
+        gameOverArea.classList.add('hidden');
+
+        wrongListContainer.classList.add('hidden');
+        wrongListContainer.innerHTML = '';
+        reviewToggleBtn.textContent = '📋 回顾错题';
+
+        allAnswersContainer.classList.add('hidden');
+        allAnswersContainer.innerHTML = '';
+        allToggleBtn.textContent = '📖 全部题目答案与详细解析';
+
+        restartBtn.classList.remove('hidden');
+        nextBtn.classList.remove('hidden');
+        nextBtn.disabled = true;
+        restartFromEndBtn.classList.add('hidden');
+
+        closeCheatPanel();
+
+        renderQuestion();
+    }
+
+    function openCheatPanel() {
+        if (gameEnded) return;
+        cheatPanel.classList.remove('hidden');
+        cheatPasswordInput.value = '';
+        cheatError.textContent = '';
+        cheatAnswersContainer.innerHTML = '';
+        cheatAnswersContainer.classList.add('hidden');
+        cheatPasswordRow.classList.remove('hidden');
+        cheatActionRow.classList.add('hidden');
+
+        setTimeout(function() {
+            cheatPasswordInput.focus();
+        }, 50);
+    }
+
+    function closeCheatPanel() {
+        if (!cheatPanel) return;
+        cheatPanel.classList.add('hidden');
+        cheatPasswordInput.value = '';
+        cheatError.textContent = '';
+        cheatAnswersContainer.innerHTML = '';
+        cheatAnswersContainer.classList.add('hidden');
+        cheatPasswordRow.classList.remove('hidden');
+        cheatActionRow.classList.add('hidden');
+    }
+
+    function handleCheatSubmit() {
+        const pwd = cheatPasswordInput.value.trim();
+
+        if (pwd === '123456701') {
+            usedCheat = true;
+
+            cheatError.textContent = '';
+            cheatAnswersContainer.innerHTML = buildAllAnswersHTML(true);
+            cheatAnswersContainer.classList.remove('hidden');
+            cheatPasswordRow.classList.add('hidden');
+            cheatActionRow.classList.remove('hidden');
+        } else {
+            cheatError.textContent = '密码错误，请重试';
+            cheatAnswersContainer.innerHTML = '';
+            cheatAnswersContainer.classList.add('hidden');
+            cheatActionRow.classList.add('hidden');
+        }
+    }
+
+    function instantPass() {
+        usedCheat = true;
+
+        score = 100;
+        scoreDisplay.textContent = 100;
+        progressDisplay.textContent = questions.length + ' / ' + questions.length;
+
+        wrongQuestions = [];
+        answered = true;
+        answeredCount = questions.length;
+
+        gameEnded = true;
+        stopTimer();
+        timeLeft = 0;
+        gameEndTime = Date.now();
+        updateTimeDisplay();
+
+        closeCheatPanel();
+        if (gameOverTitle) {
+            gameOverTitle.textContent = '🎉 闯关结束';
+        }
+        showGameOver();
+        finalScoreDisplay.textContent = 100;
+    }
+
+    function init() {
+        bindElements();
+        resetGame();
+
+        const cover = document.getElementById('cover');
+        const gameContent = document.getElementById('gameContent');
+        const startBtn = document.getElementById('startBtn');
+
+        startBtn.addEventListener('click', function() {
+            cover.classList.add('hidden');
+            gameContent.classList.remove('hidden');
+            resetGame();
+            startTimer();
+        });
+
+        nextBtn.addEventListener('click', goToNextQuestion);
+
+        restartBtn.addEventListener('click', function() {
+            stopTimer();
+            resetGame();
+            cover.classList.remove('hidden');
+            gameContent.classList.add('hidden');
+        });
+
+        restartFromEndBtn.addEventListener('click', function() {
+            resetGame();
+            startTimer();
+        });
+
+        reviewToggleBtn.addEventListener('click', function() {
+            const isHidden = wrongListContainer.classList.contains('hidden');
+            if (isHidden) {
+                renderWrongList();
+                wrongListContainer.classList.remove('hidden');
+                reviewToggleBtn.textContent = '🙈 隐藏错题';
+            } else {
+                wrongListContainer.classList.add('hidden');
+                reviewToggleBtn.textContent = '📋 回顾错题';
+            }
+        });
+
+        allToggleBtn.addEventListener('click', function() {
+            const isHidden = allAnswersContainer.classList.contains('hidden');
+            if (isHidden) {
+                renderAllAnswers();
+                allAnswersContainer.classList.remove('hidden');
+                allToggleBtn.textContent = '🙈 隐藏全部详细解析';
+            } else {
+                allAnswersContainer.classList.add('hidden');
+                allToggleBtn.textContent = '📖 全部题目答案与详细解析';
+            }
+        });
+
+        exportTxtBtn.addEventListener('click', exportResultTxt);
+
+        scoreBox.addEventListener('dblclick', openCheatPanel);
+
+        cheatCloseBtn.addEventListener('click', closeCheatPanel);
+        cheatSubmitBtn.addEventListener('click', handleCheatSubmit);
+        cheatPasswordInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                handleCheatSubmit();
+            }
+        });
+
+        instantPassBtn.addEventListener('click', instantPass);
+    }
+
+    function safeInit() {
+        try {
+            init();
+        } catch (err) {
+            document.body.innerHTML =
+                '<div style="padding:24px;background:#fff;color:#b00020;font-size:18px;">' +
+                '页面脚本出错：' + err.message +
+                '</div>';
+            console.error(err);
+        }
+    }
+
+    if (document.readyState === 'loading') {
+        window.addEventListener('DOMContentLoaded', safeInit);
+    } else {
+        safeInit();
+    }
+})();
+</script>
+</body>
+</html>
